@@ -14,11 +14,9 @@
         .history-item { padding: 10px; border-radius: 6px; background: rgba(255,255,255,0.02); font-size: 13px; color: #94a3b8; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-left: 2px solid transparent; }
         .history-item:hover, .history-item.active { background: rgba(0, 242, 254, 0.08); color: #fff; border-left-color: #00f2fe; }
         .donation-box { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 15px; display: flex; flex-direction: column; gap: 8px; }
-        .donate-btn { border: 1px solid transparent; border-radius: 8px; padding: 10px; font-size: 13px; font-weight: bold; cursor: pointer; display: flex; justify-content: space-between; align-items: center; text-align: left; }
+        .donate-btn { border: 1px solid transparent; border-radius: 8px; padding: 10px; font-size: 13px; font-weight: bold; cursor: pointer; display: flex; justify-content: space-between; align-items: center; text-align: left; width: 100%; }
         .btn-premium { background: rgba(168, 85, 247, 0.15); border-color: #a855f7; color: #d8b4fe; }
-        .btn-premium:hover { background: #a855f7; color: #fff; }
         .btn-lux { background: rgba(234, 179, 8, 0.15); border-color: #eab308; color: #fde047; }
-        .btn-lux:hover { background: #eab308; color: #000; }
         .badge { font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: 900; text-transform: uppercase; }
         .badge-p { background: #a855f7; color: #fff; }
         .badge-l { background: #eab308; color: #000; }
@@ -35,8 +33,8 @@
         .message-text { font-size: 15px; line-height: 24px; color: #e2e8f0; white-space: pre-wrap; word-break: break-word; padding-top: 2px; }
         .input-area { width: 100%; padding: 0 20px 24px 20px; display: flex; flex-direction: column; align-items: center; background: linear-gradient(transparent, #0b0b1e 30%); }
         
-        /* Измененная форма ввода для 100% срабатывания */
-        .input-wrapper { width: 100%; max-width: 680px; display: flex; background-color: #1e1e38; border: 1px solid rgba(0, 242, 254, 0.3); border-radius: 12px; overflow: hidden; }
+        /* Мобильная форма отправки */
+        .input-form { width: 100%; max-width: 680px; display: flex; background-color: #1e1e38; border: 1px solid rgba(0, 242, 254, 0.3); border-radius: 12px; overflow: hidden; }
         .chat-input { flex-grow: 1; background: transparent; border: none; outline: none; padding: 14px 16px; color: white; font-size: 15px; }
         .send-btn { background: linear-gradient(135deg, #00f2fe, #4facfe); color: #0b0b1e; border: none; padding: 0 20px; font-weight: bold; cursor: pointer; font-size: 16px; }
         
@@ -54,27 +52,27 @@
 
     <div id="donateModal" class="modal-overlay">
         <div class="modal-box">
-            <span class="modal-close" onclick="closeDonate()">&times;</span>
+            <span id="closeModalBtn" class="modal-close">&times;</span>
             <div id="mTitle" class="modal-title">Название услуги</div>
             <div id="mPrice" class="modal-price">0 $</div>
             <div id="mFeatures" class="modal-features"></div>
-            <button class="pay-btn" onclick="alert('Платежный шлюз подключается к VibeAi... Спасибо за поддержку!')">Перейти к оплате</button>
+            <button type="button" class="pay-btn" onclick="alert('Платежный шлюз подключается к VibeAi... Спасибо за поддержку!')">Перейти к оплате</button>
         </div>
     </div>
 
     <div class="chat-container">
         <div class="sidebar">
-            <button class="new-chat-btn" onclick="createNewChat()">+ Новый диалог</button>
+            <button id="newChatBtn" class="new-chat-btn">+ Новый диалог</button>
             <div id="historyList" class="history-list">
-                <div class="history-item active" onclick="loadChat(this)">Как запустить VibeAi?</div>
-                <div class="history-item" onclick="loadChat(this)">Бизнес-план проекта</div>
-                <div class="history-item" onclick="loadChat(this)">Идеи для продвижения</div>
+                <div class="history-item active">Как запустить VibeAi?</div>
+                <div class="history-item">Бизнес-план проекта</div>
+                <div class="history-item">Идеи для продвижения</div>
             </div>
             <div class="donation-box">
-                <button class="donate-btn btn-premium" onclick="openDonate('premium')">
+                <button id="premiumBtn" class="donate-btn btn-premium">
                     <span>Премиум версия</span> <span class="badge badge-p">PRO</span>
                 </button>
-                <button class="donate-btn btn-lux" onclick="openDonate('lux')">
+                <button id="luxBtn" class="donate-btn btn-lux">
                     <span>Люкс трафик</span> <span class="badge badge-l">LUX</span>
                 </button>
                 <div id="userProfile" class="user-profile">@VibeAi_User</div>
@@ -92,47 +90,46 @@
                 </div>
             </div>
 
-            <!-- Обновленная и упрощенная зона ввода сообщения -->
+            <!-- Форма отправки сообщений, работающая на любых смартфонах -->
             <div class="input-area">
-                <div class="input-wrapper">
-                    <input type="text" id="chatInput" class="chat-input" placeholder="Спросите у VibeAi..." onkeyup="if(event.key === 'Enter') handleSend()">
-                    <button type="button" class="send-btn" onclick="handleSend()">➔</button>
-                </div>
+                <form id="chatForm" class="input-form" onsubmit="return false;">
+                    <input type="text" id="chatInput" class="chat-input" placeholder="Спросите у VibeAi..." autocomplete="off">
+                    <button type="submit" id="sendBtn" class="send-btn">➔</button>
+                </form>
                 <p class="footer-note">VibeAi может совершать ошибки. Рекомендуем проверять важные технические данные.</p>
             </div>
         </div>
     </div>
 
     <script>
-        // Железобетонная отправка сообщений
-        function handleSend() {
-            try {
-                const input = document.getElementById('chatInput');
-                if (!input) {
-                    alert('Ошибка: Поле ввода не найдено на странице!');
-                    return;
-                }
+        // Скрипт полностью переведен на глобальные события, устойчивые к мобильным лагам
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            const chatForm = document.getElementById('chatForm');
+            const chatInput = document.getElementById('chatInput');
+            const messagesBox = document.getElementById('messagesBox');
+            const historyList = document.getElementById('historyList');
+            const donateModal = document.getElementById('donateModal');
+            
+            // Нажатие на кнопку отправки или Enter на клавиатуре телефона
+            if (chatForm) {
+                chatForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const text = chatInput.value.trim();
+                    if (!text) return;
 
-                const text = input.value.trim();
-                if (!text) return; // Если пусто, ничего не делаем
-
-                const box = document.getElementById('messagesBox');
-                if (!box) {
-                    alert('Ошибка: Область сообщений потерялась!');
-                    return;
-                }
-
-                // 1. Создаем блок сообщения пользователя
-                const userRow = document.createElement('div');
-                userRow.className = 'message-row';
-                userRow.innerHTML = `
-                    <div class="message-wrapper">
-                        <div class="avatar user">U</div>
-                        <div class="message-text"></div>
-                    </div>
-                `;
-                // Безопасно вставляем текст пользователя, чтобы не ломались эмодзи и символы
-                userRow.querySelector('.message-text').innerText = text;
-                box.appendChild(userRow);
-                
-                // Очищаем инпут и скроллим вниз
+                    // Сообщение пользователя
+                    const userRow = document.createElement('div');
+                    userRow.className = 'message-row';
+                    userRow.innerHTML = `
+                        <div class="message-wrapper">
+                            <div class="avatar user">U</div>
+                            <div class="message-text"></div>
+                        </div>
+                    `;
+                    userRow.querySelector('.message-text').innerText = text;
+                    messagesBox.appendChild(userRow);
+                    
+                    chatInput.value = '';
+                    messagesBox.scrollTop = messagesBox.scrollHeight;
