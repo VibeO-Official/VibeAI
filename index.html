@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VibeO AI — Интеллектуальный Ассистент</title>
+    <title>VibeAi — Интеллектуальный Ассистент</title>
     <style>
         /* Оформление: Киберпанк / Неоновый Космос */
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -54,16 +54,6 @@
         .send-btn:hover { transform: scale(1.05); }
         .footer-note { font-size: 12px; color: #64748b; margin-top: 8px; text-align: center; }
 
-        /* ЭКРАН РЕГИСТРАЦИИ */
-        .auth-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: #0b0b1e; display: flex; justify-content: center; align-items: center; z-index: 2000; }
-        .auth-box { background-color: #11112b; border: 1px solid rgba(0, 242, 254, 0.2); padding: 40px; width: 100%; max-width: 360px; text-align: center; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        .auth-title { font-size: 26px; font-weight: bold; margin-bottom: 10px; background: linear-gradient(135deg, #00f2fe, #4facfe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .auth-desc { color: #64748b; font-size: 14px; margin-bottom: 24px; }
-        .auth-input { width: 100%; background: #1e1e38; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px; color: white; font-size: 14px; margin-bottom: 12px; outline: none; }
-        .auth-input:focus { border-color: #00f2fe; }
-        .auth-btn { width: 100%; background: linear-gradient(135deg, #00f2fe, #4facfe); color: #0b0b1e; border: none; border-radius: 8px; padding: 12px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 8px; transition: opacity 0.2s; }
-        .auth-btn:hover { opacity: 0.9; }
-
         /* ОКНО ОПЛАТЫ ДОНАТА */
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; z-index: 3000; }
         .modal-box { background: #11112b; border: 2px solid #00f2fe; border-radius: 12px; padding: 30px; width: 90%; max-width: 400px; text-align: center; position: relative; }
@@ -76,18 +66,6 @@
 </head>
 <body>
 
-    <!-- ЭКРАН ВХОДА И РЕГИСТРАЦИИ -->
-    <div id="authScreen" class="auth-overlay">
-        <div class="auth-box">
-            <div class="auth-title">VibeO AI</div>
-            <p class="auth-desc">Войдите в аккаунт нейросети нового поколения</p>
-            <input type="email" id="regEmail" class="auth-input" placeholder="Электронная почта">
-            <input type="text" id="regNick" class="auth-input" placeholder="Ваш никнейм">
-            <input type="password" id="regPass" class="auth-input" placeholder="Пароль">
-            <button class="auth-btn" onclick="executeRegistration()">Создать аккаунт</button>
-        </div>
-    </div>
-
     <!-- МОДАЛЬНОЕ ОКНО ДОНАТ ОПЛАТЫ -->
     <div id="donateModal" class="modal-overlay">
         <div class="modal-box">
@@ -95,7 +73,7 @@
             <div id="mTitle" class="modal-title">Название услуги</div>
             <div id="mPrice" class="modal-price">0 $</div>
             <div id="mFeatures" class="modal-features"></div>
-            <button class="pay-btn" onclick="alert('Платежный шлюз подключается... Спасибо за поддержку!')">Перейти к оплате</button>
+            <button class="pay-btn" onclick="alert('Платежный шлюз подключается к VibeAi... Спасибо за поддержку!')">Перейти к оплате</button>
         </div>
     </div>
 
@@ -106,9 +84,9 @@
         <div class="sidebar">
             <button class="new-chat-btn" onclick="createNewChat()"><span>+</span> Новый диалог</button>
             <div id="historyList" class="history-list">
-                <div class="history-item active" onclick="loadChat(this)">Как написать код сайта?</div>
-                <div class="history-item" onclick="loadChat(this)">Бизнес-план 2026</div>
-                <div class="history-item" onclick="loadChat(this)">Идеи для шортсов</div>
+                <div class="history-item active" onclick="loadChat(this)">Как запустить VibeAi?</div>
+                <div class="history-item" onclick="loadChat(this)">Бизнес-план проекта</div>
+                <div class="history-item" onclick="loadChat(this)">Идеи для продвижения</div>
             </div>
             
             <!-- Раздел Донат Услуг -->
@@ -116,3 +94,46 @@
                 <button class="donate-btn btn-premium" onclick="openDonate('premium')">
                     <span>Премиум версия</span> <span class="badge badge-p">PRO</span>
                 </button>
+                <button class="donate-btn btn-lux" onclick="openDonate('lux')">
+                    <span>Люкс трафик</span> <span class="badge badge-l">LUX</span>
+                </button>
+                <div id="userProfile" class="user-profile">@VibeAi_User</div>
+            </div>
+        </div>
+
+        <!-- ЦЕНТРАЛЬНОЕ ОКНО ЧАТА -->
+        <div class="chat-main">
+            <div class="chat-header">Модель: VibeAi-GPT 4.0 Ultra</div>
+            
+            <!-- Область переписки -->
+            <div id="messagesBox" class="messages-box">
+                <div class="message-row bot">
+                    <div class="message-wrapper">
+                        <div class="avatar bot">AI</div>
+                        <div class="message-text">Привет! Добро пожаловать в интеллектуальный ассистент VibeAi. Чем я могу помочь тебе сегодня? Задай мне любой вопрос или подключи Premium тариф для снятия ограничений скорости!</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Зона ввода сообщения -->
+            <div class="input-area">
+                <div class="input-wrapper">
+                    <input type="text" id="chatInput" class="chat-input" placeholder="Спросите у VibeAi..." onkeydown="if(event.key === 'Enter') handleSend()">
+                    <button class="send-btn" onclick="handleSend()">➔</button>
+                </div>
+                <p class="footer-note">VibeAi может совершать ошибки. Рекомендуем проверять важные технические данные.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЛОГИКА СИСТЕМЫ -->
+    <script>
+        // Отправка сообщений
+        function handleSend() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const box = document.getElementById('messagesBox');
+
+            // Сообщение пользователя
